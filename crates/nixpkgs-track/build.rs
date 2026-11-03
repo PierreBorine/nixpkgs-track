@@ -1,9 +1,15 @@
+#[path = "src/cli.rs"]
+mod cli;
+#[allow(dead_code)]
+#[path = "src/utils.rs"]
+mod utils;
+
 use std::{env, fs, io::Write};
 
 use clap::{CommandFactory, ValueEnum};
 use clap_complete::{Shell, generate_to};
 
-include!("src/cli.rs");
+use cli::Cli;
 
 fn main() {
 	let out_dir = env::var("OUT_DIR").unwrap();
